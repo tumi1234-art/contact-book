@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Api Key</title>
+    <meta charset="UTF_8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div>Please enter a valid Api Key.</div>
+    <form>
+      <input type="email" id="apikey" name="apikey" />
+      <button id="submitAPiKey">Submit</button>
+    </form>
+
+    <script>
+      let rootpath = "https://mysite.itvarsity.org/api/ContactBook/";
+      document
+        .getElementById("submitAPiKey")
+        .addEventListener("click", setApikey);
+      function setApikey(e) {
+        e.preventDefault();
+        let apikey = document.getElementById("apikey").value;
+        fetch(rootpath + "Controller/apikey/?apikey=" + apikey)
+          .then(function (response) {
+            return response.text();
+          })
+          .then(function (data) {
+            if (data == "1") {
+              localStorage.setItem("apiKey", apikey);
+              window.open("index.html", "_self");
+            } else {
+              alert("Invalid API Key. Please try again.");
+            }
+          });
+      }
+    </script>
+  </body>
+</html>
